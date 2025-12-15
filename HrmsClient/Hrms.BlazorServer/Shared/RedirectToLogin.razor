@@ -1,0 +1,9 @@
+@inject NavigationManager Navigation
+
+@code {
+    protected override void OnInitialized()
+    {
+        // Navigate to login and force a full reload so auth state is clean
+        Navigation.NavigateTo("/login", forceLoad: true);
+    }
+}

@@ -1,0 +1,294 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Api/Hrms.Api.csproj": {}
+  },
+  "projects": {
+    "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Api/Hrms.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Api/Hrms.Api.csproj",
+        "projectName": "Hrms.Api",
+        "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Api/Hrms.Api.csproj",
+        "packagesPath": "/Users/elijahariyibi/.nuget/packages/",
+        "outputPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/elijahariyibi/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/Hrms.Application.csproj": {
+                "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/Hrms.Application.csproj"
+              },
+              "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/Hrms.Infrastructure.csproj": {
+                "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/Hrms.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.5, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.300/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/Hrms.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/Hrms.Application.csproj",
+        "projectName": "Hrms.Application",
+        "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/Hrms.Application.csproj",
+        "packagesPath": "/Users/elijahariyibi/.nuget/packages/",
+        "outputPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/elijahariyibi/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.300/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/Hrms.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/Hrms.Domain.csproj",
+        "projectName": "Hrms.Domain",
+        "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/Hrms.Domain.csproj",
+        "packagesPath": "/Users/elijahariyibi/.nuget/packages/",
+        "outputPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/elijahariyibi/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.300/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/Hrms.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/Hrms.Infrastructure.csproj",
+        "projectName": "Hrms.Infrastructure",
+        "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/Hrms.Infrastructure.csproj",
+        "packagesPath": "/Users/elijahariyibi/.nuget/packages/",
+        "outputPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/elijahariyibi/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/Hrms.Domain.csproj": {
+                "projectPath": "/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Domain/Hrms.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.300/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

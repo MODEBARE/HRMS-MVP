@@ -1,0 +1,11 @@
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/bin/Debug/net9.0/Hrms.Application.deps.json
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/bin/Debug/net9.0/Hrms.Application.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/bin/Debug/net9.0/Hrms.Application.pdb
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.AssemblyInfoInputs.cache
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.AssemblyInfo.cs
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.csproj.CoreCompileInputs.cache
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/refint/Hrms.Application.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/Hrms.Application.pdb
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Application/obj/Debug/net9.0/ref/Hrms.Application.dll

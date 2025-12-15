@@ -1,0 +1,38 @@
+@using Hrms.BlazorServer.Services
+@inject ToastService ToastService
+
+@if (visible)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show @cssClass">
+            <div class="toast-body">
+                @message
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool visible;
+    private string message = "";
+    private string cssClass = "toast-info";
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToastAsync;
+    }
+
+    private async Task ShowToastAsync(string type, string msg)
+    {
+        message = msg;
+        cssClass = $"toast-{type}";
+        visible = true;
+
+        await InvokeAsync(StateHasChanged);
+
+        await Task.Delay(3000); // auto-hide after 3s
+
+        visible = false;
+        await InvokeAsync(StateHasChanged);
+    }
+}

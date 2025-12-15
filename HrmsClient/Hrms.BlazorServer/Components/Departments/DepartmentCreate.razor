@@ -1,0 +1,36 @@
+@page "/departments/create"
+@using Hrms.BlazorServer.Models.Departments
+@using Hrms.BlazorServer.Services
+@inject DepartmentService DepartmentService
+@inject NavigationManager Nav
+
+<h3>Create Department</h3>
+
+<div class="card p-4">
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" @bind="model.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea class="form-control" @bind="model.Description"></textarea>
+    </div>
+
+    <button class="btn btn-success" @onclick="Save">Save</button>
+    <button class="btn btn-secondary ms-2" @onclick="Back">Cancel</button>
+</div>
+
+@code {
+    CreateDepartmentRequest model = new();
+
+    async Task Save()
+    {
+        var ok = await DepartmentService.CreateAsync(model);
+        if (ok)
+            Nav.NavigateTo("/departments");
+    }
+
+    void Back() => Nav.NavigateTo("/departments");
+}

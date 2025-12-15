@@ -1,0 +1,62 @@
+﻿@using System.Security.Claims
+@using Hrms.BlazorServer.Auth
+@inject CustomAuthStateProvider AuthProvider
+@inject NavigationManager Nav
+
+@code {
+    private ClaimsPrincipal User;
+    private string? Role;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var state = await AuthProvider.GetAuthenticationStateAsync();
+        User = state.User;
+
+        Role = User.FindFirst(ClaimTypes.Role)?.Value;
+    }
+}
+
+<div class="sidebar">
+    <ul class="nav flex-column">
+
+        <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+        </li>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <!-- Common to all users -->
+            <li class="nav-item">
+                <a class="nav-link" href="/profile">My Profile</a>
+            </li>
+
+            @* EMPLOYEE MENU *@
+            @if (Role == "Employee")
+            {
+                <li class="nav-item">
+                    <a class="nav-link" href="/leave/request">Request Leave</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/leave/my-requests">My Leave Requests</a>
+                </li>
+            }
+
+            @* ADMIN/HR MENU *@
+            @if (Role == "Admin" || Role == "HR")
+            {
+                <li class="nav-item">
+                    <a class="nav-link" href="/departments">Departments</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/employees">Employees</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/leave/manage">Manage Leave Requests</a>
+                </li>
+            }
+        }
+    </ul>
+</div>

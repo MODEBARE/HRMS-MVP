@@ -1,0 +1,135 @@
+﻿@page "/"
+@inject NavigationManager Navigation
+
+<PageTitle>HRMS MVP – Human Resource Management</PageTitle>
+
+<div class="landing-hero">
+    <div class="landing-overlay"></div>
+
+    <div class="container landing-hero-content">
+        <div class="row align-items-center">
+            <!-- Left side: main message -->
+            <div class="col-md-6">
+                <h1 class="landing-title">
+                    Modern HR Management for Growing Teams
+                </h1>
+
+                <p class="landing-subtitle">
+                    Centralize employee data, automate approvals, and get real-time insight
+                    into your workforce — built with .NET 8 and Blazor Server.
+                </p>
+
+                <div class="landing-cta-group">
+                    <button class="btn btn-primary btn-lg me-2" @onclick="GoToLogin">
+                        Sign in to HRMS
+                    </button>
+
+                    <button class="btn btn-outline-light btn-lg" @onclick="ScrollToFeatures">
+                        Explore features
+                    </button>
+                </div>
+
+                <div class="landing-meta mt-4">
+                    <span class="badge bg-success me-2">MVP Demo</span>
+                    <span class="text-light-50">
+                        Role-based access · Secure API · Responsive UI
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right side: stats / highlight cards -->
+            <div class="col-md-6 mt-4 mt-md-0">
+                <div class="landing-card-grid">
+                    <div class="landing-card">
+                        <div class="landing-card-label">Employees</div>
+                        <div class="landing-card-value">42</div>
+                        <div class="landing-card-caption">Active records managed</div>
+                    </div>
+
+                    <div class="landing-card">
+                        <div class="landing-card-label">Approvals</div>
+                        <div class="landing-card-value">5</div>
+                        <div class="landing-card-caption">Pending leave requests</div>
+                    </div>
+
+                    <div class="landing-card">
+                        <div class="landing-card-label">Time to onboard</div>
+                        <div class="landing-card-value">3 days</div>
+                        <div class="landing-card-caption">From offer to active</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features section -->
+<section id="features" class="landing-section">
+    <div class="container">
+        <h2 class="landing-section-title text-center mb-4">
+            Everything HR needs in one place
+        </h2>
+
+        <p class="text-center text-muted mb-5">
+            This MVP demonstrates how a Blazor Server frontend can talk to a clean .NET API
+            with authentication, authorization, and modular HR features.
+        </p>
+
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="landing-feature-card">
+                    <h5>Employee Management</h5>
+                    <p class="text-muted mb-2">
+                        Maintain profiles, roles, and departments with a clean, responsive UI.
+                    </p>
+                    <ul class="landing-feature-list">
+                        <li>Profile picture & basic info</li>
+                        <li>Job role & department</li>
+                        <li>Status & hire date</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="landing-feature-card">
+                    <h5>Approvals & Workflows</h5>
+                    <p class="text-muted mb-2">
+                        Demonstrates how to build leave requests and approval flows in Blazor.
+                    </p>
+                    <ul class="landing-feature-list">
+                        <li>Leave request capture</li>
+                        <li>Status tracking</li>
+                        <li>Manager review patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="landing-feature-card">
+                    <h5>Secure Architecture</h5>
+                    <p class="text-muted mb-2">
+                        Separate Blazor Server UI and .NET API with JWT-based authentication.
+                    </p>
+                    <ul class="landing-feature-list">
+                        <li>AuthController + Identity</li>
+                        <li>CustomAuthStateProvider</li>
+                        <li>Role-based navigation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    private void GoToLogin()
+    {
+        Navigation.NavigateTo("/login");
+    }
+
+    private void ScrollToFeatures()
+    {
+        // simple anchor navigation
+        Navigation.NavigateTo("#features");
+    }
+}

@@ -1,0 +1,82 @@
+@page "/login"
+@rendermode InteractiveServer
+
+@using System.ComponentModel.DataAnnotations
+@using Hrms.BlazorServer.Services
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<h3>Sign in</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="@model"
+          OnValidSubmit="OnSubmit"
+          FormName="LoginForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText @bind-Value="model.Email"
+                   @bind-Value:event="oninput"
+                   class="form-control" />
+        <ValidationMessage For="@(() => model.Email)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <InputText @bind-Value="model.Password"
+                   @bind-Value:event="oninput"
+                   type="password"
+                   class="form-control" />
+        <ValidationMessage For="@(() => model.Password)" />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+</EditForm>
+
+<hr />
+
+<p class="text-muted mt-3">
+    <strong>Debug:</strong> Email = @model.Email ?? "(empty)",
+    Password length = @(model.Password?.Length ?? 0)
+</p>
+
+@code {
+    private LoginDto model = new();
+    private string? ErrorMessage;
+
+    public class LoginDto
+    {
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Required]
+        [MinLength(6)]
+        public string Password { get; set; } = string.Empty;
+    }
+
+    private async Task OnSubmit()
+    {
+        ErrorMessage = null;
+
+        Console.WriteLine($"[LOGIN] Submit clicked. Email='{model.Email}', PasswordLen={model.Password?.Length}");
+
+        var success = await AuthService.LoginAsync(model.Email, model.Password);
+
+        if (!success)
+        {
+            ErrorMessage = "Invalid email or password.";
+            Console.WriteLine("[LOGIN] Failed.");
+            return;
+        }
+
+        Console.WriteLine("[LOGIN] Success.");
+        Navigation.NavigateTo("/");
+    }
+}

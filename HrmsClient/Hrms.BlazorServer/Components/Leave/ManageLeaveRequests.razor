@@ -1,0 +1,55 @@
+@page "/leave/manage"
+@using Hrms.BlazorServer.Models.LeaveRequests
+@using Hrms.BlazorServer.Services
+@inject LeaveRequestService LeaveService
+@inject NavigationManager Nav
+
+<h3>Manage Leave Requests</h3>
+
+@if (requests == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Dates</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Requested</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var r in requests)
+        {
+            <tr>
+                <td>@r.EmployeeName</td>
+                <td>@r.StartDate.ToShortDateString() - @r.EndDate.ToShortDateString()</td>
+                <td>@r.LeaveType</td>
+                <td>@r.Status</td>
+                <td>@r.RequestedAt.ToShortDateString()</td>
+                <td>
+                    <button class="btn btn-sm btn-primary"
+                            @onclick='() => Nav.NavigateTo($"/leave/manage/{r.Id}")'>
+                        Review
+                    </button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<LeaveRequestDto>? requests;
+
+    protected override async Task OnInitializedAsync()
+    {
+        requests = await LeaveService.GetAllAsync();
+    }
+}

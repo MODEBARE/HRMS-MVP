@@ -1,0 +1,61 @@
+@page "/departments/edit/{Id:int}"
+@using Hrms.BlazorServer.Models.Departments
+@using Hrms.BlazorServer.Services
+@inject DepartmentService DepartmentService
+@inject NavigationManager Nav
+
+<h3>Edit Department</h3>
+
+@if (model == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="card p-4">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input class="form-control" @bind="model.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea class="form-control" @bind="model.Description"></textarea>
+        </div>
+
+        <button class="btn btn-success" @onclick="Save">Update</button>
+        <button class="btn btn-secondary ms-2" @onclick="Back">Cancel</button>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    UpdateDepartmentRequest? model;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var dept = await DepartmentService.GetAsync(Id);
+
+        if (dept != null)
+        {
+            model = new UpdateDepartmentRequest
+            {
+                Name = dept.Name,
+                Description = dept.Description
+            };
+        }
+    }
+
+    async Task Save()
+    {
+        if (model != null)
+        {
+            await DepartmentService.UpdateAsync(Id, model);
+            Nav.NavigateTo("/departments");
+        }
+    }
+
+    void Back() => Nav.NavigateTo("/departments");
+}

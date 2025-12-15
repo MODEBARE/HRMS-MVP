@@ -1,0 +1,114 @@
+@page "/admin-dashboard"
+@using Hrms.BlazorServer.Models.LeaveRequests
+@using Hrms.BlazorServer.Services
+@inject EmployeeService EmployeeService
+@inject DepartmentService DepartmentService
+@inject LeaveRequestService LeaveService
+
+<h3 class="mb-4 fw-bold">Admin Dashboard</h3>
+
+@if (loading)
+{
+    <p class="text-muted">Loading dashboard...</p>
+}
+else
+{
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm dashboard-card text-center p-3">
+                <h6 class="text-uppercase small text-muted">Employees</h6>
+                <h2 class="fw-bold">@totalEmployees</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm dashboard-card text-center p-3">
+                <h6 class="text-uppercase small text-muted">Pending Leave Requests</h6>
+                <h2 class="fw-bold text-warning">@pendingLeaves</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm dashboard-card text-center p-3">
+                <h6 class="text-uppercase small text-muted">Departments</h6>
+                <h2 class="fw-bold">@totalDepartments</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Leave Requests -->
+    <h4 class="fw-semibold">Recent Leave Requests</h4>
+
+    @if (recentLeaves.Count == 0)
+    {
+        <p class="text-muted mt-2">No leave requests found.</p>
+    }
+    else
+    {
+        <table class="table table-hover mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Employee</th>
+                    <th>Dates</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in recentLeaves)
+                {
+                    <tr>
+                        <td>@r.EmployeeName</td>
+                        <td>@r.StartDate.ToShortDateString() - @r.EndDate.ToShortDateString()</td>
+                        <td>@r.LeaveType</td>
+                        <td>
+                            @if (r.Status == LeaveStatus.Pending)
+                            {
+                                <span class="badge bg-warning">Pending</span>
+                            }
+                            else if (r.Status == LeaveStatus.Approved)
+                            {
+                                <span class="badge bg-success">Approved</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Rejected</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    bool loading = true;
+
+    int totalEmployees;
+    int pendingLeaves;
+    int totalDepartments;
+
+    List<LeaveRequestDto> recentLeaves = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        loading = true;
+
+        var employees = await EmployeeService.GetAllAsync();
+        var departments = await DepartmentService.GetAllAsync();
+        var leaves = await LeaveService.GetAllAsync();
+
+        totalEmployees = employees.Count;
+        totalDepartments = departments.Count;
+        pendingLeaves = leaves.Count(l => l.Status == LeaveStatus.Pending);
+
+        recentLeaves = leaves
+            .OrderByDescending(l => l.RequestedAt)
+            .Take(5)
+            .ToList();
+
+        loading = false;
+    }
+}

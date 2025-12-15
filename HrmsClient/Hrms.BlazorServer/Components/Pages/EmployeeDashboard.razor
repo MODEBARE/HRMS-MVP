@@ -1,0 +1,78 @@
+@page "/employee-dashboard"
+@using Hrms.BlazorServer.Models.Employees
+@using Hrms.BlazorServer.Services
+@inject AuthService AuthService
+@inject EmployeeService EmployeeService
+@inject LeaveRequestService LeaveService
+
+<h3 class="mb-4">My Dashboard</h3>
+
+@if (loading)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3 mb-4 dashboard-card">
+                <h5>Current Leave Balance</h5>
+                <h2>@employee.AnnualLeaveBalance days</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3 mb-4 dashboard-card">
+                <h5>Upcoming Approved Leaves</h5>
+                <h2>@upcomingLeaves</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="mt-4">Quick Links</h4>
+
+    <div class="d-flex gap-3 mt-3">
+        <button class="btn btn-primary" @onclick="GoToRequestLeave">
+            Request Leave
+        </button>
+
+        <button class="btn btn-secondary" @onclick="GoToMyRequests">
+            My Leave Requests
+        </button>
+
+        <button class="btn btn-info" @onclick="GoToProfile">
+            My Profile
+        </button>
+    </div>
+
+@code {
+    [Inject] NavigationManager Nav { get; set; }
+
+    void GoToRequestLeave() => Nav.NavigateTo("/leave/request");
+    void GoToMyRequests() => Nav.NavigateTo("/leave/my-requests");
+    void GoToProfile() => Nav.NavigateTo("/profile");
+}
+
+}
+
+@code {
+    bool loading = true;
+
+    EmployeeDto? employee;
+    int upcomingLeaves;
+
+    protected override async Task OnInitializedAsync()
+    {
+        loading = true;
+
+        var empId = int.Parse(AuthService.GetEmployeeId()!);
+        employee = await EmployeeService.GetByIdAsync(empId);
+
+        var leaves = await LeaveService.GetAllAsync();
+        upcomingLeaves = leaves.Count(l => l.EmployeeId == empId && l.Status == LeaveStatus.Pending);
+
+        loading = false;
+    }
+}

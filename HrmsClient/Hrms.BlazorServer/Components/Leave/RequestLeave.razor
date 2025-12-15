@@ -1,0 +1,80 @@
+@page "/leave/request"
+@using Hrms.BlazorServer.Models.LeaveRequests
+@using Hrms.BlazorServer.Services
+
+@inject LeaveRequestService LeaveService
+@inject AuthService AuthService
+@inject ToastService ToastService
+@inject NavigationManager Nav
+
+<h3>Request Leave</h3>
+
+<EditForm Model="@model" OnValidSubmit="Submit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Start Date</label>
+        <InputDate @bind-Value="model.StartDate" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+        <label>End Date</label>
+        <InputDate @bind-Value="model.EndDate" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+        <label>Leave Type</label>
+        <InputSelect @bind-Value="model.LeaveType" class="form-select">
+            @foreach (var type in Enum.GetValues<LeaveType>())
+            {
+                <option value="@type">@type</option>
+            }
+        </InputSelect>
+    </div>
+
+    <div class="mb-3">
+        <label>Reason</label>
+        <InputTextArea @bind-Value="model.Reason" class="form-control"/>
+    </div>
+
+    <button class="btn btn-primary">Submit</button>
+    <button class="btn btn-secondary ms-2" @onclick="Cancel">
+        Cancel
+    </button>
+
+    @code {
+        void Cancel() => Nav.NavigateTo("/leave/my-requests");
+    }
+
+
+</EditForm>
+
+@code {
+    CreateLeaveRequest model = new();
+
+    protected override void OnInitialized()
+    {
+        var empId = AuthService.GetEmployeeId();
+
+        if (!string.IsNullOrEmpty(empId))
+        {
+            model.EmployeeId = int.Parse(empId);
+        }
+    }
+
+    async Task Submit()
+    {
+        var ok = await LeaveService.CreateAsync(model);
+
+        if (ok)
+        {
+            ToastService.ShowSuccess("Leave request submitted");
+            Nav.NavigateTo("/leave/my-requests");
+        }
+        else
+        {
+            ToastService.ShowError("Failed to submit request");
+        }
+    }
+}

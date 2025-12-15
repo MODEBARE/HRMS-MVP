@@ -1,0 +1,75 @@
+@page "/leave/manage/{Id:int}"
+@using Hrms.BlazorServer.Models.LeaveRequests
+@using Hrms.BlazorServer.Services
+
+@inject LeaveRequestService LeaveService
+@inject AuthService AuthService
+@inject ToastService ToastService
+@inject NavigationManager Nav
+
+<h3>Review Leave Request</h3>
+
+@if (item == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="card p-3">
+
+        <p><strong>Employee:</strong> @item.EmployeeName</p>
+        <p><strong>Dates:</strong> @item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</p>
+        <p><strong>Type:</strong> @item.LeaveType</p>
+        <p><strong>Status:</strong> @item.Status</p>
+        <p><strong>Reason:</strong> @item.Reason</p>
+
+        @if (item.Status == LeaveStatus.Pending)
+        {
+            <button class="btn btn-success me-2" @onclick="Approve">Approve</button>
+            <button class="btn btn-danger" @onclick="Reject">Reject</button>
+        }
+        else
+        {
+            <p>This request has already been @item.Status.</p>
+        }
+
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    LeaveRequestDto? item;
+
+    protected override async Task OnInitializedAsync()
+    {
+        item = await LeaveService.GetAsync(Id);
+    }
+
+    async Task Approve()
+    {
+        await Update(LeaveStatus.Approved);
+    }
+
+    async Task Reject()
+    {
+        await Update(LeaveStatus.Rejected);
+    }
+
+    async Task Update(LeaveStatus status)
+    {
+        var empId = AuthService.GetEmployeeId();
+        if (string.IsNullOrEmpty(empId))
+        {
+            ToastService.ShowError("Could not determine approver identity.");
+            return;
+        }
+
+        var req = new UpdateLeaveStatusRequest
+        {
+            Status = status,
+            ApprovedByEmployeeId = int.Parse(empId)
+        };
+
+    }
+}

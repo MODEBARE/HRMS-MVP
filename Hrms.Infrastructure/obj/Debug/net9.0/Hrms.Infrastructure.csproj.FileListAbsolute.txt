@@ -1,0 +1,15 @@
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/bin/Debug/net9.0/Hrms.Infrastructure.deps.json
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/bin/Debug/net9.0/Hrms.Infrastructure.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/bin/Debug/net9.0/Hrms.Infrastructure.pdb
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/bin/Debug/net9.0/Hrms.Domain.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/bin/Debug/net9.0/Hrms.Domain.pdb
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.csproj.AssemblyReference.cache
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.AssemblyInfoInputs.cache
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.AssemblyInfo.cs
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Inf.C12B861C.Up2Date
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/refint/Hrms.Infrastructure.dll
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/Hrms.Infrastructure.pdb
+/Users/elijahariyibi/Desktop/HrmsMvp/Hrms.Infrastructure/obj/Debug/net9.0/ref/Hrms.Infrastructure.dll

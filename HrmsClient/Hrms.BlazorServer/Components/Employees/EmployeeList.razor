@@ -1,0 +1,106 @@
+@page "/employees"
+@using Hrms.BlazorServer.Models.Employees
+@using Hrms.BlazorServer.Services
+@inject EmployeeService EmployeeService
+@inject DepartmentService DepartmentService
+@inject ToastService ToastService
+@inject NavigationManager Nav
+
+<h3>Employees</h3>
+
+<button class="btn btn-primary mb-3" @onclick="Create">Create Employee</button>
+
+@if (employees == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (var emp in employees)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(emp.ProfileImagePath))
+                    {
+                        <img src="@emp.ProfileImagePath" style="width:45px;height:45px;border-radius:50%;" />
+                    }
+                </td>
+
+                <td>@emp.FirstName @emp.LastName</td>
+                <td>@emp.Email</td>
+                <td>@emp.DepartmentName</td>
+                <td>@emp.EmploymentStatus</td>
+
+                <td>
+                    <button class="btn btn-sm btn-warning" @onclick="() => Edit(emp.Id)">Edit</button>
+                    <button class="btn btn-sm btn-danger" @onclick="() => ConfirmDelete(emp)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@if (showDeleteModal)
+{
+    <DeleteModal 
+        Title="Delete Employee"
+        Visible="true"
+        Message="Are you sure you want to delete?"
+        OnConfirm="DeleteConfirmed"
+        OnCancel="CancelDelete" />
+}
+
+
+@code {
+    List<EmployeeDto>? employees;
+
+    bool showDeleteModal = false;
+    EmployeeDto? deleteTarget;
+
+    protected override async Task OnInitializedAsync()
+    {
+        employees = await EmployeeService.GetAllAsync();
+    }
+
+    void Create() => Nav.NavigateTo("/employees/create");
+    void Edit(int id) => Nav.NavigateTo($"/employees/edit/{id}");
+
+    void ConfirmDelete(EmployeeDto emp)
+    {
+        deleteTarget = emp;
+        showDeleteModal = true;
+    }
+
+    void CancelDelete() => showDeleteModal = false;
+
+    async Task DeleteConfirmed()
+    {
+        if (deleteTarget != null)
+        {
+            var ok = await EmployeeService.DeleteAsync(deleteTarget.Id);
+
+            if (ok)
+                ToastService.ShowSuccess("Employee deleted");
+            else
+                ToastService.ShowError("Failed to delete employee");
+
+            employees = await EmployeeService.GetAllAsync();
+        }
+
+        showDeleteModal = false;
+    }
+}

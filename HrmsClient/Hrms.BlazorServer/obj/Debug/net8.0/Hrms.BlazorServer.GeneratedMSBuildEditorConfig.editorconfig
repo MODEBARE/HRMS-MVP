@@ -1,0 +1,119 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Hrms.BlazorServer
+build_property.RootNamespace = Hrms.BlazorServer
+build_property.ProjectDir = /Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer
+build_property._RazorSourceGeneratorDebug = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/App.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9BcHAucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Departments/DepartmentCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9EZXBhcnRtZW50cy9EZXBhcnRtZW50Q3JlYXRlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Departments/DepartmentEdit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9EZXBhcnRtZW50cy9EZXBhcnRtZW50RWRpdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Departments/DepartmentList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9EZXBhcnRtZW50cy9EZXBhcnRtZW50TGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Employees/EmployeeCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9FbXBsb3llZXMvRW1wbG95ZWVDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Employees/EmployeeEdit.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9FbXBsb3llZXMvRW1wbG95ZWVFZGl0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Employees/EmployeeList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9FbXBsb3llZXMvRW1wbG95ZWVMaXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Leave/ManageLeaveRequests.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MZWF2ZS9NYW5hZ2VMZWF2ZVJlcXVlc3RzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Leave/RequestLeave.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MZWF2ZS9SZXF1ZXN0TGVhdmUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Leave/ReviewLeaveRequest.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MZWF2ZS9SZXZpZXdMZWF2ZVJlcXVlc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/AdminDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9BZG1pbkRhc2hib2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9EYXNoYm9hcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/Departments.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9EZXBhcnRtZW50cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/EmployeeDashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9FbXBsb3llZURhc2hib2FyZC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/Error.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9FcnJvci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Ib21lLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Pages/Login.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9QYWdlcy9Mb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Routes.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9Sb3V0ZXMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9fSW1wb3J0cy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Shared/DashboardCard.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkL0Rhc2hib2FyZENhcmQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Shared/DeleteModal.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkL0RlbGV0ZU1vZGFsLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Shared/RedirectToLogin.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkL1JlZGlyZWN0VG9Mb2dpbi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Shared/Toast.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkL1RvYXN0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTWFpbkxheW91dC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-jku2cqc1cw
+
+[/Users/elijahariyibi/Desktop/HrmsClient/Hrms.BlazorServer/Components/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50cy9MYXlvdXQvTmF2TWVudS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-5q6ykpc74u

@@ -1,0 +1,68 @@
+@page "/dashboard"
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>HRMS Dashboard</PageTitle>
+
+@if (!isLoaded)
+{
+    <p>Loading...</p>
+}
+else if (!isAuthenticated)
+{
+    Navigation.NavigateTo("/login");
+}
+else
+{
+    <h1>HRMS Dashboard</h1>
+    <p>Welcome, @userName</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Employees</h5>
+                    <p class="card-text display-6">42</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Open Positions</h5>
+                    <p class="card-text display-6">3</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Leave Requests</h5>
+                    <p class="card-text display-6">5</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool isLoaded;
+    private bool isAuthenticated;
+    private string? userName;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        isAuthenticated = user.Identity?.IsAuthenticated ?? false;
+
+        if (isAuthenticated)
+            userName = user.Identity?.Name;
+
+        isLoaded = true;
+    }
+}
